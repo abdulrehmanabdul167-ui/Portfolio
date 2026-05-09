@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Rehman — UI/UX & Graphic Designer</title>
+  <meta name="description" content="Creative UI/UX and Graphic Designer crafting immersive digital experiences." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Clash+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── CUSTOM CURSOR ── -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ── LOADER ── -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <svg class="loader-logo" viewBox="0 0 80 80" fill="none">
+        <path d="M40 4 L76 62 H4 Z" stroke="var(--accent)" stroke-width="2" fill="none" class="loader-path"/>
+      </svg>
+      <div class="loader-text">
+        <span class="loader-name">Abdul Rehman</span>
+        <span class="loader-bar"><span class="loader-fill" id="loaderFill"></span></span>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NOISE OVERLAY ── -->
+  <div class="noise"></div>
+
+  <!-- ── PARTICLES ── -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 2 L38 32 H2 Z" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+          <path d="M20 10 L32 30 H8 Z" fill="var(--accent)" opacity="0.3"/>
+        </svg>
+        <span>AbdulRehman<span class="accent">.</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link" data-text="About">About</a></li>
+        <li><a href="#services" class="nav-link" data-text="Services">Services</a></li>
+        <li><a href="#tools" class="nav-link" data-text="Tools">Tools</a></li>
+        <li><a href="#portfolio" class="nav-link" data-text="Work">Work</a></li>
+        <li><a href="#contact" class="nav-link" data-text="Contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun"><i class="fa-solid fa-sun"></i></span>
+          <span class="theme-icon moon"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <a href="#contact" class="btn btn-sm">Hire Me</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#services" class="mobile-link">Services</a></li>
+      <li><a href="#tools" class="mobile-link">Tools</a></li>
+      <li><a href="#portfolio" class="mobile-link">Work</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="home">
+    <div class="hero-bg-gradient"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge reveal-up">
+          <span class="badge-dot"></span>
+          Available for freelance work
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-line reveal-up" data-delay="0.1">Crafting</span>
+          <span class="hero-line reveal-up gradient-text" data-delay="0.2">Digital</span>
+          <span class="hero-line reveal-up" data-delay="0.3">Experiences</span>
+        </h1>
+
+        <p class="hero-desc reveal-up" data-delay="0.4">
+          UI/UX Designer &amp; Visual Artist turning ideas into<br/>
+          bold, human-centered digital products.
+        </p>
+
+        <div class="hero-cta reveal-up" data-delay="0.5">
+          <a href="#portfolio" class="btn btn-primary magnetic">
+            <span>View My Work</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-ghost magnetic">
+            <span>Let's Talk</span>
+          </a>
+        </div>
+
+        <div class="hero-stats reveal-up" data-delay="0.6">
+          <div class="stat">
+            <span class="stat-num" data-count="80">0</span><span class="accent">+</span>
+            <span class="stat-label">Projects Done</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="5">0</span><span class="accent">+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="40">0</span><span class="accent">+</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal-right">
+        <div class="hero-card-wrap">
+          <div class="hero-card floating">
+            <div class="hero-card-img">
+              <img src="https://dummyimage.com/280x300/7c3aed/ffffff&text=Abdul+Rehman" alt="Abdul Rehman" />
+            </div>
+            <div class="hero-card-info">
+              <strong>Abdul Rehman</strong>
+              <span>UI/UX &amp; Graphic Designer</span>
+            </div>
+          </div>
+
+          <!-- Floating tags -->
+          <div class="float-tag tag-1 floating" style="--delay:0s">
+            <i class="fa-brands fa-figma"></i> Figma Expert
+          </div>
+          <div class="float-tag tag-2 floating" style="--delay:0.5s">
+            <i class="fa-solid fa-star"></i> 5.0 Rating
+          </div>
+          <div class="float-tag tag-3 floating" style="--delay:1s">
+            <i class="fa-solid fa-bolt"></i> Fast Delivery
+          </div>
+        </div>
+
+        <!-- Orbiting ring -->
+        <div class="orbit-ring">
+          <div class="orbit-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>UI Design</span><span class="dot">✦</span>
+        <span>UX Research</span><span class="dot">✦</span>
+        <span>Brand Identity</span><span class="dot">✦</span>
+        <span>Motion Design</span><span class="dot">✦</span>
+        <span>Illustration</span><span class="dot">✦</span>
+        <span>Web Design</span><span class="dot">✦</span>
+        <span>App Design</span><span class="dot">✦</span>
+        <span>Design Systems</span><span class="dot">✦</span>
+        <span>UI Design</span><span class="dot">✦</span>
+        <span>UX Research</span><span class="dot">✦</span>
+        <span>Brand Identity</span><span class="dot">✦</span>
+        <span>Motion Design</span><span class="dot">✦</span>
+        <span>Illustration</span><span class="dot">✦</span>
+        <span>Web Design</span><span class="dot">✦</span>
+        <span>App Design</span><span class="dot">✦</span>
+        <span>Design Systems</span><span class="dot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-img-wrap">
+            <div class="about-img-placeholder">
+              <img src="https://dummyimage.com/300x380/0e0e1a/7c3aed&text=About+Photo" alt="About Abdul Rehman" />
+            </div>
+            <div class="about-exp-badge">
+              <span class="exp-num">5+</span>
+              <span class="exp-label">Years of<br/>Experience</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div class="section-label">About Me</div>
+          <h2 class="section-title">Passionate about pixels <span class="gradient-text">&amp; people</span></h2>
+          <p class="about-text">
+            I'm a multidisciplinary designer with 5+ years crafting intuitive interfaces and compelling visual identities. I bridge the gap between aesthetics and functionality — creating designs that are not just beautiful, but solve real problems.
+          </p>
+          <p class="about-text">
+            My work spans brand strategy, product design, motion graphics, and everything in between. I believe great design is invisible — it just works.
+          </p>
+
+          <div class="about-skills">
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>UI Design</span><span>95%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>UX Research</span><span>88%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>Brand Identity</span><span>92%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header">
+                <span>Motion Design</span><span>80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+            </div>
+          </div>
+
+          <div class="about-cta">
+            <a href="#" class="btn btn-primary magnetic">Download CV <i class="fa-solid fa-download"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">What I Do</div>
+        <h2 class="section-title">Services I <span class="gradient-text">Offer</span></h2>
+        <p class="section-sub">From concept to launch — I handle every stage of the design process.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" data-index="01">
+          <div class="service-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3>UI/UX Design</h3>
+          <p>End-to-end product design — wireframes, prototypes, and pixel-perfect interfaces that users love.</p>
+          <ul class="service-list">
+            <li>User Research &amp; Personas</li>
+            <li>Wireframing &amp; Prototyping</li>
+            <li>Usability Testing</li>
+            <li>Design Systems</li>
+          </ul>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card" data-index="02">
+          <div class="service-icon">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3>Brand Identity</h3>
+          <p>Strategic visual identities that communicate your values and stand out from the crowd.</p>
+          <ul class="service-list">
+            <li>Logo Design</li>
+            <li>Brand Guidelines</li>
+            <li>Typography &amp; Color Systems</li>
+            <li>Brand Collateral</li>
+          </ul>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card" data-index="03">
+          <div class="service-icon">
+            <i class="fa-solid fa-desktop"></i>
+          </div>
+          <h3>Web Design</h3>
+          <p>Responsive, conversion-focused websites designed to engage visitors and grow your business.</p>
+          <ul class="service-list">
+            <li>Landing Pages</li>
+            <li>E-commerce Design</li>
+            <li>CMS Integration</li>
+            <li>Performance Optimization</li>
+          </ul>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card" data-index="04">
+          <div class="service-icon">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <h3>App Design</h3>
+          <p>iOS &amp; Android app designs that prioritize clarity, speed, and delightful micro-interactions.</p>
+          <ul class="service-list">
+            <li>iOS &amp; Android Design</li>
+            <li>Micro-interactions</li>
+            <li>App Store Assets</li>
+            <li>Onboarding Flows</li>
+          </ul>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card" data-index="05">
+          <div class="service-icon">
+            <i class="fa-solid fa-film"></i>
+          </div>
+          <h3>Motion Design</h3>
+          <p>Animated graphics and motion design that bring your brand to life across digital channels.</p>
+          <ul class="service-list">
+            <li>Logo Animation</li>
+            <li>Social Media Motion</li>
+            <li>UI Animations</li>
+            <li>Explainer Videos</li>
+          </ul>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card" data-index="06">
+          <div class="service-icon">
+            <i class="fa-solid fa-print"></i>
+          </div>
+          <h3>Print &amp; Illustration</h3>
+          <p>Bespoke illustrations and print-ready designs for packaging, marketing, and beyond.</p>
+          <ul class="service-list">
+            <li>Custom Illustration</li>
+            <li>Packaging Design</li>
+            <li>Poster &amp; Flyer Design</li>
+            <li>Infographics</li>
+          </ul>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TOOLS ── -->
+  <section class="tools section" id="tools">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">My Arsenal</div>
+        <h2 class="section-title">Tools &amp; <span class="gradient-text">Technologies</span></h2>
+        <p class="section-sub">Industry-leading tools I use to bring ideas to life.</p>
+      </div>
+
+      <div class="tools-categories">
+
+        <div class="tool-category">
+          <h4 class="tool-cat-title"><i class="fa-solid fa-pen-nib"></i> Design</h4>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-icon figma"><i class="fa-brands fa-figma"></i></div>
+              <span>Figma</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="95"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon ps"><span>Ps</span></div>
+              <span>Photoshop</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="92"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon ai"><span>Ai</span></div>
+              <span>Illustrator</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="90"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon xd"><span>Xd</span></div>
+              <span>Adobe XD</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="85"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon sketch"><i class="fa-solid fa-diamond"></i></div>
+              <span>Sketch</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="80"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon ae"><span>Ae</span></div>
+              <span>After Effects</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="78"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <h4 class="tool-cat-title"><i class="fa-solid fa-code"></i> Development</h4>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-icon html"><span>H5</span></div>
+              <span>HTML/CSS</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="88"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon js"><span>JS</span></div>
+              <span>JavaScript</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="75"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon react"><i class="fa-brands fa-react"></i></div>
+              <span>React</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="70"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon gsap"><span>GS</span></div>
+              <span>GSAP</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="82"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <h4 class="tool-cat-title"><i class="fa-solid fa-rocket"></i> Workflow</h4>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-icon notion"><i class="fa-solid fa-n"></i></div>
+              <span>Notion</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="90"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon jira"><i class="fa-brands fa-jira"></i></div>
+              <span>Jira</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="75"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon slack"><i class="fa-brands fa-slack"></i></div>
+              <span>Slack</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="95"></div></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon zeplin"><i class="fa-solid fa-z"></i></div>
+              <span>Zeplin</span>
+              <div class="tool-bar"><div class="tool-fill" data-w="80"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO ── -->
+  <section class="portfolio section" id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Selected Work</div>
+        <h2 class="section-title">Recent <span class="gradient-text">Projects</span></h2>
+        <p class="section-sub">A curated selection of work I'm proud of.</p>
+      </div>
+
+      <div class="portfolio-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ui">UI/UX</button>
+        <button class="filter-btn" data-filter="brand">Branding</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="app">App</button>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <div class="portfolio-item" data-cat="ui">
+          <div class="portfolio-img">
+            <div class="portfolio-placeholder" style="--c1:#7c3aed;--c2:#06b6d4">
+              <div class="port-mockup">
+                <div class="pm-bar"></div>
+                <div class="pm-bar short"></div>
+                <div class="pm-box"></div>
+                <div class="pm-row"><div class="pm-dot"></div><div class="pm-line"></div></div>
+                <div class="pm-row"><div class="pm-dot"></div><div class="pm-line short"></div></div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="overlay-tags">
+                <span>UI Design</span><span>Figma</span>
+              </div>
+              <a href="#" class="overlay-link"><i class="fa-solid fa-arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h3>FinTech Dashboard</h3>
+            <p>Banking app redesign with dark-mode interface and real-time data visualization.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item large" data-cat="brand">
+          <div class="portfolio-img">
+            <div class="portfolio-placeholder" style="--c1:#f59e0b;--c2:#ef4444">
+              <div class="port-mockup brand">
+                <div class="brand-circle"></div>
+                <div class="brand-lines">
+                  <div></div><div></div><div></div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="overlay-tags">
+                <span>Branding</span><span>Illustrator</span>
+              </div>
+              <a href="#" class="overlay-link"><i class="fa-solid fa-arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h3>Nova Brand Identity</h3>
+            <p>Complete visual identity for a tech startup — logo, color system, and brand guidelines.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-cat="app">
+          <div class="portfolio-img">
+            <div class="portfolio-placeholder" style="--c1:#10b981;--c2:#3b82f6">
+              <div class="port-mockup phone">
+                <div class="ph-notch"></div>
+                <div class="ph-content">
+                  <div class="ph-line"></div>
+                  <div class="ph-line short"></div>
+                  <div class="ph-card"></div>
+                  <div class="ph-row"><div class="ph-dot"></div><div class="ph-dot"></div><div class="ph-dot"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="overlay-tags">
+                <span>App Design</span><span>iOS</span>
+              </div>
+              <a href="#" class="overlay-link"><i class="fa-solid fa-arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h3>Wellness App</h3>
+            <p>Health tracking mobile app with calming UX and personalized onboarding flow.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-cat="web">
+          <div class="portfolio-img">
+            <div class="portfolio-placeholder" style="--c1:#8b5cf6;--c2:#ec4899">
+              <div class="port-mockup web">
+                <div class="web-nav"></div>
+                <div class="web-hero"></div>
+                <div class="web-cards">
+                  <div></div><div></div><div></div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="overlay-tags">
+                <span>Web Design</span><span>Figma</span>
+              </div>
+              <a href="#" class="overlay-link"><i class="fa-solid fa-arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h3>Agency Website</h3>
+            <p>Award-winning creative agency site with bold typography and scroll animations.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item large" data-cat="ui">
+          <div class="portfolio-img">
+            <div class="portfolio-placeholder" style="--c1:#06b6d4;--c2:#7c3aed">
+              <div class="port-mockup dashboard">
+                <div class="dash-sidebar"></div>
+                <div class="dash-main">
+                  <div class="dash-header"></div>
+                  <div class="dash-cards">
+                    <div></div><div></div>
+                  </div>
+                  <div class="dash-chart"></div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="overlay-tags">
+                <span>UI/UX</span><span>Dashboard</span>
+              </div>
+              <a href="#" class="overlay-link"><i class="fa-solid fa-arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h3>SaaS Analytics Platform</h3>
+            <p>Complex data-rich dashboard redesign improving task completion by 40%.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item" data-cat="brand">
+          <div class="portfolio-img">
+            <div class="portfolio-placeholder" style="--c1:#f97316;--c2:#facc15">
+              <div class="port-mockup brand2">
+                <div class="b2-shape"></div>
+                <div class="b2-text">
+                  <div></div><div></div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="overlay-tags">
+                <span>Packaging</span><span>Print</span>
+              </div>
+              <a href="#" class="overlay-link"><i class="fa-solid fa-arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h3>Bloom Packaging</h3>
+            <p>Eco-friendly skincare brand packaging with organic forms and earthy palette.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="portfolio-footer">
+        <a href="#" class="btn btn-ghost magnetic">See All Projects <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="testimonials section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Client Love</div>
+        <h2 class="section-title">What They <span class="gradient-text">Say</span></h2>
+      </div>
+
+      <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testimonial-card">
+          <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+          <p>"Alex transformed our product completely. The new UI increased our conversion rate by 60% within the first month. Absolute design genius."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)">JM</div>
+            <div>
+              <strong>James Morrison</strong>
+              <span>CEO, TechFlow</span>
+            </div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+          <p>"The brand identity Alex created for us is beyond what we imagined. It perfectly captures our vision and our customers love it."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">SC</div>
+            <div>
+              <strong>Sarah Chen</strong>
+              <span>Founder, Nova Co.</span>
+            </div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+          <p>"Working with Alex was seamless. The attention to detail and understanding of our users' needs made the final product exceptional."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#10b981,#3b82f6)">RK</div>
+            <div>
+              <strong>Raj Kumar</strong>
+              <span>Product Manager, Pulse</span>
+            </div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+          <p>"Incredibly talented and professional. Alex delivered our app design on time and exceeded every expectation. Highly recommended!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">ML</div>
+            <div>
+              <strong>Maria Lopez</strong>
+              <span>CTO, Bloom Health</span>
+            </div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-info">
+          <div class="section-label">Get In Touch</div>
+          <h2 class="section-title">Let's Build<br/><span class="gradient-text">Something Great</span></h2>
+          <p class="contact-desc">Have a project in mind? I'd love to hear about it. Send me a message and let's make something amazing together.</p>
+
+          <div class="contact-details">
+            <a href="mailto:hello@alexrivera.design" class="contact-detail">
+              <div class="cd-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <span class="cd-label">Email</span>
+                <span class="cd-value">hello@alexrivera.design</span>
+              </div>
+            </a>
+            <a href="tel:+11234567890" class="contact-detail">
+              <div class="cd-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <span class="cd-label">Phone</span>
+                <span class="cd-value">+1 (123) 456-7890</span>
+              </div>
+            </a>
+            <div class="contact-detail">
+              <div class="cd-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <span class="cd-label">Location</span>
+                <span class="cd-value">New York, USA (Remote Worldwide)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" class="social-link magnetic" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+            <a href="#" class="social-link magnetic" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+            <a href="#" class="social-link magnetic" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-link magnetic" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link magnetic" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" id="name" placeholder=" " required />
+              <label for="name">Your Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder=" " required />
+              <label for="email">Email Address</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="text" id="subject" placeholder=" " required />
+            <label for="subject">Subject</label>
+          </div>
+          <div class="form-group">
+            <select id="service">
+              <option value="" disabled selected>Select a Service</option>
+              <option>UI/UX Design</option>
+              <option>Brand Identity</option>
+              <option>Web Design</option>
+              <option>App Design</option>
+              <option>Motion Design</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea id="message" rows="5" placeholder=" " required></textarea>
+            <label for="message">Your Message</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full magnetic">
+            <span>Send Message</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="fa-solid fa-circle-check"></i> Message sent! I'll get back to you within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 2 L38 32 H2 Z" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+              <path d="M20 10 L32 30 H8 Z" fill="var(--accent)" opacity="0.3"/>
+            </svg>
+            <span>Alex<span class="accent">.</span></span>
+          </a>
+          <p>Designing experiences that matter.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Work</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="#" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+          <a href="#" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Abdul Rehman. All rights reserved.</span>
+        <span>Designed &amp; Built with <span class="accent">♥</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── BACK TO TOP ── -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ── SCRIPTS ── -->
+  <!-- Particles.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <!-- Main JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
